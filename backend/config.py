@@ -19,7 +19,11 @@ FRONTEND_DIST = Path(_env("REWIND_FRONTEND_DIST", BASE_DIR.parent / "frontend" /
 # server
 HOST = _env("REWIND_HOST", "127.0.0.1")
 PORT = _env("REWIND_PORT", 5050, int)          # 5000 is taken by AirPlay on macOS
-CORS_ORIGINS = _env("REWIND_CORS_ORIGINS", "*")
+# Websites allowed to call this server from a browser: local pages, plus the hosted Rewind AI
+# website on Render (a public page talking to this computer's server). Comma-separated to override.
+CORS_ORIGINS = [o.strip() for o in _env(
+    "REWIND_CORS_ORIGINS",
+    r"http://localhost(:\d+)?,http://127\.0\.0\.1(:\d+)?,https://rewind-ai[a-z0-9-]*\.onrender\.com").split(",")]
 PRELOAD_MODELS = _env("REWIND_PRELOAD", "1") == "1"
 DEVICE = _env("REWIND_DEVICE", "auto")          # auto | cuda | mps | cpu
 

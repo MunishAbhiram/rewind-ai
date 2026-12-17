@@ -64,9 +64,17 @@ The notebook then:
 
 An optional cell adds a **public link** through a free Cloudflare quick tunnel, which needs no account. Anyone with that link can use the app and see the photos uploaded to it, until the notebook stops. Use it only for the demo itself.
 
-## 4. Static frontend elsewhere (optional, not recommended)
+## 4. Free website on Render (restoration runs on your computer)
 
-`frontend/` can be built for any static host with `VITE_API_URL=https://<backend> npm run build`. It would still need the backend running somewhere reachable. A Colab tunnel address changes every session, so this adds a step without removing the need for the backend. Serving both from one place (sections 2 and 3) is simpler.
+Render's free plan (512 MB of memory, no GPU) cannot run the models, so `render.yaml` deploys only the **website** as a free static site. It is built with `VITE_API_URL=http://127.0.0.1:5050`, so the page in the visitor's browser talks to the Rewind AI server on **their own computer**.
+
+1. On the computer: `./setup.sh` once, then `./run.sh` (keep it running).
+2. Open the Render site. The status shows *Ready* and restoration works. Without the local server, the page says so and explains how to start it.
+3. The server answers only these websites: `localhost`, `127.0.0.1` and `https://rewind-ai*.onrender.com`. It also sends the browser's "private network" permission to them only (`REWIND_CORS_ORIGINS` to change the list).
+
+Deploy: Render dashboard → *New* → *Blueprint* → connect the GitHub repo → Render reads `render.yaml`. The free site sleeps after 15 minutes without visitors and takes about a minute to wake.
+
+Browsers: Chrome and Edge allow an https page to reach `127.0.0.1`. Some browsers (notably Safari) may block it; use Chrome, or open http://127.0.0.1:5050 directly, which serves the same website.
 
 ## 5. Security notes
 

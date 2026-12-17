@@ -46,7 +46,9 @@ IMAGE_FILES = {
 def create_app(start_background=True) -> Flask:
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = (config.MAX_UPLOAD_MB + 5) * 1024 * 1024
-    CORS(app, resources={r"/api/*": {"origins": config.CORS_ORIGINS}})
+    # allow_private_network: lets the hosted website (public, https) reach this server on the
+    # user's own computer; browsers ask permission for that and only the origins above get it.
+    CORS(app, resources={r"/api/*": {"origins": config.CORS_ORIGINS}}, allow_private_network=True)
 
     storage.init_dirs()
     storage.recover_interrupted()

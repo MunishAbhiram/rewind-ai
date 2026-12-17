@@ -1,0 +1,16 @@
+# Render Blueprint: the Rewind AI website as a free static site.
+# The AI models need 3-6 GB of RAM, more than Render's free plan (512 MB), so photo
+# restoration runs on the user's own computer (./run.sh) and this website talks to it
+# at http://127.0.0.1:5050. See docs/phase6_deployment.md.
+services:
+  - type: web
+    name: rewind-ai
+    runtime: static
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: http://127.0.0.1:5050
+      - key: NODE_VERSION
+        value: "22"

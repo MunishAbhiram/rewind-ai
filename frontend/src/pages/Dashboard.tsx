@@ -3,7 +3,7 @@ import { Banner } from '../components/Banner'
 import { Dropzone, type DropzoneHandle } from '../components/Dropzone'
 import { Icon } from '../components/Icon'
 import { StatusChip } from '../components/StatusChip'
-import { api, DEFAULT_OPTIONS, formatBytes, isBusy, timeAgo, type Health, type Project, type RestoreOptions } from '../lib/api'
+import { api, API_BASE, DEFAULT_OPTIONS, formatBytes, isBusy, timeAgo, type Health, type Project, type RestoreOptions } from '../lib/api'
 import { TOOLS, savePreset } from '../lib/presets'
 import { navigate } from '../lib/router'
 
@@ -93,7 +93,9 @@ export default function Dashboard({ health, offline }: { health: Health | null; 
             accept={health?.limits.allowed_extensions ?? FALLBACK_EXT}
             maxMb={health?.limits.max_upload_mb ?? 25}
           />
-          {offline && <Banner tone="warn">The backend is not running. Start it with <code>.venv/bin/python app.py</code> in <code>backend/</code>.</Banner>}
+          {offline && (API_BASE
+            ? <Banner tone="warn">This website uses the Rewind AI app running on your own computer, and it isn't running. In the <code>rewind-ai</code> folder run <code>./run.sh</code>, then refresh this page.</Banner>
+            : <Banner tone="warn">The backend is not running. Start it with <code>.venv/bin/python app.py</code> in <code>backend/</code>.</Banner>)}
           {error && <Banner tone="error" onClose={() => setError(null)}>{error}</Banner>}
         </div>
       </section>
