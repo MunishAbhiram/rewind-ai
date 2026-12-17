@@ -1,0 +1,90 @@
+[
+  {
+    "photo": "ada_stoddard_1914.jpg",
+    "size": "1110x1502",
+    "mono": true,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 12.9,
+    "colorize_time_s": 15.6,
+    "colour_status": "done",
+    "result_size": "2220x3004",
+    "detect": "0.12% flagged by pretrained (Microsoft BOPBTL) detector (total 0.12% of pixels)",
+    "faces": "No faces detected",
+    "warnings": []
+  },
+  {
+    "photo": "amos_strunk_1911.jpg",
+    "size": "1024x738",
+    "mono": true,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 7.7,
+    "colorize_time_s": 8.0,
+    "colour_status": "done",
+    "result_size": "2048x1476",
+    "detect": "1.23% flagged by pretrained (Microsoft BOPBTL) detector (total 1.23% of pixels)",
+    "faces": "1 face restored",
+    "warnings": []
+  },
+  {
+    "photo": "bjornson_group_damaged.jpg",
+    "size": "6597x4599",
+    "mono": true,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 24.2,
+    "colorize_time_s": 24.8,
+    "colour_status": "done",
+    "result_size": "4096x2856",
+    "detect": "8.65% flagged by pretrained (Microsoft BOPBTL) detector (total 8.65% of pixels)",
+    "faces": "9 faces restored",
+    "warnings": [
+      "Large photo processed at 2048x1428 (original 6597x4599)."
+    ]
+  },
+  {
+    "photo": "dandridge_mcrae.jpg",
+    "size": "1390x1924",
+    "mono": true,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 16.3,
+    "colorize_time_s": 17.4,
+    "colour_status": "done",
+    "result_size": "2780x3848",
+    "detect": "0.91% flagged by pretrained (Microsoft BOPBTL) detector (total 0.91% of pixels)",
+    "faces": "1 face restored",
+    "warnings": []
+  },
+  {
+    "photo": "pont_notre_dame_1888.jpg",
+    "size": "758x555",
+    "mono": true,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 4.9,
+    "colorize_time_s": 5.5,
+    "colour_status": "done",
+    "result_size": "1516x1110",
+    "detect": "3.58% flagged by pretrained (Microsoft BOPBTL) detector (total 3.58% of pixels)",
+    "faces": "No faces detected",
+    "warnings": []
+  },
+  {
+    "photo": "wallin_family.jpg",
+    "size": "2413x3341",
+    "mono": false,
+    "status": "done",
+    "failed_steps": [],
+    "time_s": 24.5,
+    "colorize_time_s": 25.4,
+    "colour_status": "done",
+    "result_size": "2958x4096",
+    "detect": "3.78% flagged by pretrained (Microsoft BOPBTL) detector (total 3.78% of pixels)",
+    "faces": "6 faces restored",
+    "warnings": [
+      "Large photo processed at 1479x2048 (original 2413x3341)."
+    ]
+  }
+]

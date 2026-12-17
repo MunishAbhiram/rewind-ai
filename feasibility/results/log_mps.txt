@@ -1,0 +1,141 @@
+--- scratch_detection_bopbtl on mps
+{
+ "status": "ok",
+ "scale_256": {
+  "official_thr_0.4": {
+   "thr": 0.4,
+   "iou": 0.4952,
+   "precision": 0.514,
+   "recall": 0.9312
+  },
+  "seconds": 0.043,
+  "best_threshold": {
+   "thr": 0.5,
+   "iou": 0.5428,
+   "precision": 0.5755,
+   "recall": 0.9051
+  }
+ },
+ "full_size": {
+  "official_thr_0.4": {
+   "thr": 0.4,
+   "iou": 0.7475,
+   "precision": 0.7636,
+   "recall": 0.9726
+  },
+  "seconds": 0.172,
+  "best_threshold": {
+   "thr": 0.5,
+   "iou": 0.7657,
+   "precision": 0.7889,
+   "recall": 0.9631
+  }
+ },
+ "clean_photo_flagged_fraction": 0.01598,
+ "params_M": 37.63
+}
+--- inpainting_lama on mps
+{
+ "status": "ok",
+ "arch": "LaMa",
+ "params_M": 50.98,
+ "seconds_512px": 0.233,
+ "vs_clean_aged": {
+  "damaged_input": {
+   "psnr": 22.56,
+   "ssim": 0.8881,
+   "lpips": 0.4729
+  },
+  "opencv_telea_baseline": {
+   "psnr": 34.71,
+   "ssim": 0.9569,
+   "lpips": 0.0362
+  },
+  "lama": {
+   "psnr": 36.69,
+   "ssim": 0.9605,
+   "lpips": 0.0171
+  }
+ }
+}
+--- face_gfpgan_v1.4 on mps
+{
+ "status": "ok",
+ "faces_detected": 1,
+ "faces_detected_on_no_face_photo": 0,
+ "seconds_512px": 0.382,
+ "face_region_vs_gt": {
+  "degraded_input": {
+   "psnr": 19.67,
+   "ssim": 0.4858,
+   "lpips": 0.7506
+  },
+  "gfpgan": {
+   "psnr": 20.31,
+   "ssim": 0.583,
+   "lpips": 0.0774
+  }
+ }
+}
+--- upscale_realesrgan on mps
+{
+ "status": "ok",
+ "bicubic_baseline_x2": {
+  "psnr": 30.63,
+  "ssim": 0.9433,
+  "lpips": 0.0992
+ },
+ "RealESRGAN_x2plus": {
+  "arch": "ESRGAN",
+  "scale": 2,
+  "seconds_256_to_out": 0.182,
+  "psnr": 27.12,
+  "ssim": 0.8751,
+  "lpips": 0.1017
+ },
+ "realesr-general-x4v3": {
+  "arch": "RealESRGAN Compact",
+  "scale": 4,
+  "seconds_256_to_out": 0.045,
+  "psnr": 27.64,
+  "ssim": 0.9054,
+  "lpips": 0.112
+ },
+ "RealESRGAN_x2plus_1024px_seconds": 2.062
+}
+--- colorization_ddcolor on mps
+{
+ "status": "ok",
+ "grayscale_baseline": {
+  "psnr": 17.88,
+  "ssim": 0.9027,
+  "lpips": 0.1858
+ },
+ "ddcolor_paper_tiny": {
+  "params_M": 55.0,
+  "seconds": 0.132,
+  "mean_saturation": 105.5,
+  "psnr": 16.32,
+  "ssim": 0.8062,
+  "lpips": 0.248
+ },
+ "ddcolor_modelscope": {
+  "params_M": 227.9,
+  "seconds": 0.277,
+  "mean_saturation": 103.4,
+  "psnr": 15.83,
+  "ssim": 0.8098,
+  "lpips": 0.2458
+ },
+ "note": "Colorization is one-to-many: PSNR vs the original colours is a weak proxy; judge visually too."
+}
+--- chain_smoke_test on mps
+{
+ "status": "ok",
+ "seconds_total": 1.17,
+ "output_shape": [
+  1024,
+  1024,
+  3
+ ]
+}

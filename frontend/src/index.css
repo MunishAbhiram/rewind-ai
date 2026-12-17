@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* Archival studio palette: charcoal, muted gold, warm ivory */
+@theme {
+  --color-ink-950: #0b0a0c;
+  --color-ink-900: #111013;
+  --color-ink-850: #16151a;
+  --color-ink-800: #1c1b20;
+  --color-ink-700: #27252b;
+  --color-ink-600: #3a3740;
+  --color-gold-300: #e2c98f;
+  --color-gold-400: #d4b373;
+  --color-gold-500: #c9a45c;
+  --color-gold-600: #a98744;
+  --color-ivory-50: #f6f0e3;
+  --color-ivory-100: #efe6d2;
+  --color-ivory-300: #cfc4ad;
+  --color-ivory-500: #9d9380;
+  --color-ivory-700: #6b6457;
+  --color-rust-400: #d0846a;
+  --color-sage-400: #9fb38a;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --animate-scan: scan 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ink-950 text-ivory-100 font-sans antialiased;
+    /* very faint vignette + paper grain, keeps the dark UI from feeling flat */
+    background-image:
+      radial-gradient(1200px 600px at 20% -10%, rgb(201 164 92 / 0.06), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgb(239 230 210 / 0.03), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { background: rgb(201 164 92 / 0.35); }
+  :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) transparent; }
+}
+
+/* reusable components (Tailwind v4 @utility so they can be @apply-ed and used as classes) */
+@utility panel {
+  @apply rounded-2xl border border-white/[0.07] bg-ink-850/70 backdrop-blur-xl;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+}
+@utility eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.18em] text-ivory-500; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium
+         transition duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-gold-500 text-ink-950 hover:bg-gold-400 active:scale-[0.98];
+  box-shadow: 0 0 0 1px rgb(226 201 143 / 0.4) inset, 0 8px 24px -10px rgb(201 164 92 / 0.6);
+}
+@utility btn-ghost {
+  @apply btn border border-white/10 bg-white/[0.02] text-ivory-100 hover:border-gold-500/40 hover:bg-white/[0.05];
+}
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-ivory-300; }
+/* checkerboard behind images so transparent/edge areas read as "outside the photo" */
+@utility checker {
+  background-color: #121115;
+  background-image: linear-gradient(45deg, #17161a 25%, transparent 25%), linear-gradient(-45deg, #17161a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #17161a 75%), linear-gradient(-45deg, transparent 75%, #17161a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

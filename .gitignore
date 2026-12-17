@@ -1,0 +1,25 @@
+# model weights and user photos never go to git
+backend/weights/*
+!backend/weights/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/outputs/*
+!backend/outputs/.gitkeep
+feasibility/results/*.png
+*.pth
+*.pt
+*.ckpt
+*.bin
+# python
+.venv/
+__pycache__/
+*.pyc
+# node
+node_modules/
+.env
+.DS_Store
+feasibility/real_photos/*.jpg
+feasibility/real_photos/results/
+data/
+# packaged zips (rebuilt by deploy/package_for_colab.py)
+*.zip

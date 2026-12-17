@@ -1,0 +1,39 @@
+{
+  "real_photos_percent_flagged": {
+    "ada_stoddard_1914": {
+      "pretrained": 0.12,
+      "fine-tuned": 0.0
+    },
+    "amos_strunk_1911": {
+      "pretrained": 1.23,
+      "fine-tuned": 0.95
+    },
+    "bjornson_group_damaged": {
+      "pretrained": 8.66,
+      "fine-tuned": 0.11
+    },
+    "dandridge_mcrae": {
+      "pretrained": 0.91,
+      "fine-tuned": 0.01
+    },
+    "pont_notre_dame_1888": {
+      "pretrained": 3.58,
+      "fine-tuned": 0.19
+    },
+    "wallin_family": {
+      "pretrained": 3.88,
+      "fine-tuned": 0.11
+    }
+  },
+  "clean_div2k_valid_percent_flagged": {
+    "pretrained": {
+      "mean_percent": 0.527,
+      "max_percent": 5.769
+    },
+    "fine-tuned": {
+      "mean_percent": 0.055,
+      "max_percent": 1.35
+    }
+  },
+  "note": "real photos have no ground truth; judge the saved overlays by eye"
+}
