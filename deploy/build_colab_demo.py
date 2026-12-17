@@ -28,6 +28,8 @@ GitHub (github.com/MunishAbhiram/rewind-ai). To run your own local copy instead,
 the zip made by `python3 deploy/package_for_colab.py`.
 Setup takes about 5 minutes (model download ≈ 1.3 GB, on Google's network).
 
+**No GPU available?** Colab's free GPU has a daily limit. Choose *Connect without GPU*: the app still works on CPU, just slower (roughly 10–60 s per photo).
+
 **Limits (honest):** the app lives only while this notebook runs. Colab stops idle sessions after about
 90 minutes and any session after at most 12 hours. Photos uploaded to the demo are stored on this temporary
 machine only and are lost when it stops.
@@ -71,7 +73,8 @@ md("## 3. Start the app")
 code("""
 import subprocess, time, requests
 log = open("/content/server.log", "w")
-server = subprocess.Popen(["python", "app.py"], stdout=log, stderr=subprocess.STDOUT)
+server = subprocess.Popen(["python", "app.py"], stdout=log, stderr=subprocess.STDOUT,
+                          start_new_session=True)   # survives "interrupt" on other cells
 for _ in range(180):
     try:
         h = requests.get("http://127.0.0.1:5050/api/health", timeout=2).json()
@@ -89,6 +92,7 @@ md("""
 ## 4. Open it
 
 **Private link (recommended):** works only in your own browser while you are signed in to this Google account.
+If this cell hangs (it can after Colab reconnects), stop it and run it again; the app keeps running.
 """)
 code("""
 from google.colab.output import eval_js
@@ -105,7 +109,8 @@ import re, subprocess, time
 !wget -q -O /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
 !chmod +x /usr/local/bin/cloudflared
 tunnel = subprocess.Popen(["cloudflared", "tunnel", "--no-autoupdate", "--url", "http://127.0.0.1:5050"],
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                          start_new_session=True)
 url = None
 for line in tunnel.stdout:
     m = re.search(r"https://[a-z0-9-]+\\.trycloudflare\\.com", line)
