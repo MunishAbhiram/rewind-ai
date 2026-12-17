@@ -79,7 +79,7 @@ Rewind AI is a modular pipeline of the best openly licensed model for each sub-p
 
 | Component | Pretrained (used as published) | Custom work in this project |
 |---|---|---|
-| Damage detection | BOPBTL scratch U-Net (Microsoft, MIT) Full-resolution and tiled inference. A fine-tune on our synthetic damage was trained and evaluated, then **rejected** for missing real damage (§7, §8.5) |
+| Damage detection | BOPBTL scratch U-Net (Microsoft, MIT) | Full-resolution and tiled inference. A fine-tune on our synthetic damage was trained and evaluated, then **rejected** for missing real damage (§7, §8.5) |
 | Inpainting | Big-LaMa (Apache-2.0) | Checkpoint converted to a plain generator; mask dilation and feathered paste-back |
 | Tone correction | none (classical) | Shared-channel levels, CLAHE on luminance, sepia/yellow cast removal, noise-robust monochrome test |
 | Face restoration | GFPGAN v1.4 + facexlib (Apache-2.0 / MIT) | Strength blending; automatic skip when no face is found |
